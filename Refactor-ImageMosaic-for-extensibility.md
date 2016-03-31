@@ -9,14 +9,21 @@ The gt-mosaic plugin provides a lot of infrastructure to present the use of the 
 
 This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make several coverage formats.
 
-This refactoring introduces/documents new API Interfaces and Default implementations to configure ImageMosaicReader functionality:
+This refactoring introduces/documents new API Interfaces and Default implementations to configure additional ImageMosaicReader functionality:
 
-* to replace index creation allowing the generation
-* harvesting of additional index parameters (for use in sorting)
-* different harvest strategy (for mask generation, navigating deep folder structures)
+* to allow customized index creation
+* customize index attribute generation (used during index creation or when individual granules are added)
+* different harvest strategy (example use for mask generation, navigating deep folder structures)
 * to replace the default direct granule access with a renderable graph (for reprojection)
 
+In addition to the above examples we hope these new interfaces can provide options for additional creativety.
+
 The general goal is "separation of concerns" so we can easily choose which parts to reuse and which to reimplement when we want to make a new store.
+
+We are unsure if this functionality should be:
+
+* added to gt-coverage for reuse in a smaller gt-imagemosaic module, gt-imagepyramid and gt-dem
+* added to gt-imagemosaic as formal public api for reuse by gt-imagepyramid and gt-dem
 
 References:
 
