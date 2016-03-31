@@ -67,17 +67,19 @@ The following interfaces and its default implementations will take take function
 ```Java
 /**
  * Configuration that tells us how to index a mosaic store.
+ * Implementations are often responsible for a configuration file (xml or properties) on disk to which they
+ * record their settings.
  */
 public interface MosaicIndexConfiguration {
       /**
-       * Create a schema given a coverage name and CRS
+       * Create a schema given a coverage name and CRS.
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
 
       /**
-       * Get all Property Collectors
-       */       
-      List<PropertiesCollector> getPropertiesCollectors();
+       * Used to access custom attributes during index generation.
+       */
+      Collection<PropertiesCollector> getPropertiesCollectors();
 
       /** 
        * Create a reader from a granule.
@@ -90,10 +92,9 @@ public interface MosaicIndexConfiguration {
       SortBy[] getOrder(String name);
 
       /**
-       * Retrieve parameter (see Prop)
+       * Access configuration parameter (see Prop).
        */
       String getParameter(Prop prop);
-
 }
 
 /**
