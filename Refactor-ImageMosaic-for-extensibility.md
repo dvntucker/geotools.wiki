@@ -1,6 +1,6 @@
-* Contact: [NielsCharlier](https://github.com/NielsCharlier)
+* Contact: [NielsCharlier](https://github.com/NielsCharlier), [Devon Tucker](https://github.com/dvntucker)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
-* TLDR: Refactor Imagemosaic to make more extendible
+* TLDR: Refactor ImageMosaic to make more extendible
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
 
 # Description
