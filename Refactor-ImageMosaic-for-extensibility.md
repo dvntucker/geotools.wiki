@@ -1,11 +1,59 @@
 * Contact: [NielsCharlier](https://github.com/NielsCharlier), [Devon Tucker](https://github.com/dvntucker)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5392>
 * TLDR: Refactor ImageMosaic to make more extendible
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
 
 # Description
 
-The goal is to make it possible to use imagemosaic as a base to extend upon to make stores that do similar things, to replace certain implementations with alternative implementations and use only that which we want to use. For this we want to introduce a new API existing out of interfaces and default implementations. The main principle is "separation of concerns" so we can easily choose which parts to reuse and which to reimplement when we want to make a new store.
+The gt-mosaic plugin provides a lot of infrastructure to present the use of the JAI/JAI-EXT Moasic operation as an easy to use coverage format.
+
+This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make several coverage formats.
+
+This refactoring introduces/documents new API Interfaces and Default implementations to configure ImageMosaicReader functionality:
+
+* to replace index creation allowing the generation
+* harvesting of additional index parameters (for use in sorting)
+* different harvest strategy (for mask generation, navigating deep folder structures)
+* to replace the default direct granule access with a renderable graph (for reprojection)
+
+The general goal is "separation of concerns" so we can easily choose which parts to reuse and which to reimplement when we want to make a new store.
+
+References:
+
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/gt-coverage-refactorings-tt5259035.html)
+
+# Status
+
+Choose one of:
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected,
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett
+* Simone Giannecchini
+
+# Tasks
+
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+
+1. Update implementation
+2. Verify with test case
+3. Remove deprecated code
+4. Documentation changes
+   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+   * Update the user guide with code example
+
+# API Change
 
 The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely encapsulate the current Indexer class (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
 
@@ -91,42 +139,3 @@ public class ImageMosaicReader() extends AbstractGridCoverage2DReader implements
      ...
 }
 ```
-
-References:
-
-* [geotools-devel email discussion]()
-
-# Status
-
-Choose one of:
-
-* [x] Under Discussion
-* [ ] In Progress
-* [ ] Completed
-* [ ] Rejected,
-* [ ] Deferred
-
-Voting:
-
-* Andrea Aime
-* Ben Caradoc-Davies
-* Christian Mueller
-* Ian Turton
-* Justin Deoliveira
-* Jody Garnett
-* Simone Giannecchini
-
-# Tasks
-
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
-
-1. Update implementation
-2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
-   * Update the user guide with code example
-
-# API Change
-
-There is currently little or no API available in imagemosaic. Everything is new as described above.
