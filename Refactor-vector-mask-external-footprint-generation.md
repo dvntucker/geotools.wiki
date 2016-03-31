@@ -48,12 +48,8 @@ Voting:
 
 _This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
 
-1. Update implementation
-2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
-   * Update the user guide with code example
+1. Refactor classes to gt-coverage, and document
+2. Add footprint generation to gdal plugin, and add a code example to the documentation
 
 # API Change
 
