@@ -5,11 +5,17 @@
 
 # Description
 
-_Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
+From email:
 
-    // As a Java Library most proposals will include a code example
-
-_We expect proposals to be used to bounce ideas off the community before you have secured budget for the work. This is your chance to ask for a sanity check, confirm the technical approach and see if you forgot anything (such as documentation or QA requirements). Please present this proposal requirement to your management or customer as a way to reduce risk._
+> Summarizing the pull request and the related code, is it mainly a "move" of several Footprint related helper classes
+> and related logic from ImageMosaic plugin to gt-coverage library. That allows to have footprint management classes
+> available as main dependency for other plugins such as the GDAL one as per GEOT-5385.
+> 
+> Long story short, it's mainly a package renames work plus a set of refinements to adopt these capabilities in GDAL
+> based readers.
+> 
+> No gt-coverage interfaces have been changed. It shouldn't cause any regression or introduce new API-methods so the
+> risk of integrating it in 15.x should be relative low.
 
 References:
 
@@ -51,18 +57,8 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 # API Change
 
-Before:
+The following new classes have been added to gt-moasic:
 
-    import org.geotools.filter.Filter;
-    public void exampleMethod( DataStore store, Filter filter){
-        FeatureCollection collection = store.getFeatures( filter )
-         ...   
-    }
-
-After:
-
-    import org.opengis.filter.Filter;
-    public void exampleMethod( Source source, Filter filter){
-        Collection collection = source.content( filter )
-        ...   
-    }
+````
+TBD
+````
