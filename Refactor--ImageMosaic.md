@@ -46,7 +46,7 @@ public interface MosaicIndexConfiguration {
  */
 public interface GranuleCatalogManager {
       public void setCoverageName(String coverageName);
-      public void setMosaicIndexer(MosaicIndexer indexer);
+      public void setMosaicIndexConfiguration(MosaicIndexConfiguration indexer);
 
       GranuleCatalog loadGranuleCatalog(String coverageName, boolean create)
       GranuleCatalog loadGranuleCatalogFromDataStore(String coverageName, Properties properties, boolean create, Hints hints);
