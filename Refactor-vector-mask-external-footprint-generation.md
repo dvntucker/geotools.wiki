@@ -74,8 +74,8 @@ TBD
     footprint.setValue(FootprintBehavior.Transparent.toString());
 
     // Adding the footprint behavior parameter to apply transparency on footprint
-    GridCoverage2D gc = (GridCoverage2D) reader.read(new GeneralParameterValue[] { jai, footprint });
-    forceDataLoading(gc);
+    GridCoverage2D gc = (GridCoverage2D) reader.read(new GeneralParameterValue[] { jai,
+        footprint });
 
     // Set a coordinate in Greenland
     DirectPosition pointInGreenland = new DirectPosition2D(-43.3, 75.9);
