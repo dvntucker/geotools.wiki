@@ -19,17 +19,15 @@ From email:
 
 References:
 
-* OGC documents
-* design docs
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
-* [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Adding-external-vector-mask-footprint-support-to-GDAL-plugin-td5256199.html)
+
 
 # Status
 
 Choose one of:
 
 * [x] Under Discussion
-* [x] In Progress
+* [ ] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
