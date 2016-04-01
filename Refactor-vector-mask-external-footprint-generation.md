@@ -1,6 +1,6 @@
 * Contact: [Daniele](https://github.com/dromagnoli)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5385>
-* Pull Request: https://github.com/geotools/geotools/pull/1131
+* Pull Request: https://github.com/geotools/geotools/pull/1152
 * TLDR: Refactor gt-moasic footprint generation to gt-coverage for reuse by other plugins
 
 # Description
