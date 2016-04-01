@@ -5,17 +5,13 @@
 
 # Description
 
-From email:
-
-> Summarizing the pull request and the related code, is it mainly a "move" of several Footprint related helper classes
-> and related logic from ImageMosaic plugin to gt-coverage library. That allows to have footprint management classes
-> available as main dependency for other plugins such as the GDAL one as per GEOT-5385.
-> 
-> Long story short, it's mainly a package renames work plus a set of refinements to adopt these capabilities in GDAL
-> based readers.
-> 
-> No gt-coverage interfaces have been changed. It shouldn't cause any regression or introduce new API-methods so the
-> risk of integrating it in 15.x should be relative low.
+The main goal of this work is to extract support for vector mask external footprint from ImageMosaic plugin so that it can be used by other coverage plugin too, as an instance the GDAL one as per GEOT-5385.
+Therefore, it is mainly a "move" of several Footprint related helper classes and related logic from ImageMosaic plugin to gt-coverage library, allowing to have footprint management classes available as main dependency for other plugins
+ 
+It is mainly a package renames work plus a set of refinements to adopt these capabilities in GDAL based readers.
+ 
+No gt-coverage interfaces have been changed. It shouldn't cause any regression or introduce new API-methods so the
+risk of integrating it in 15.x should be relative low.
 
 References:
 
