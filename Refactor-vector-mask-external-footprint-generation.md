@@ -29,7 +29,7 @@ References:
 Choose one of:
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
@@ -49,7 +49,7 @@ Voting:
 _This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
 
 1. Refactor classes to gt-coverage, and document
-2. Add footprint generation to gdal plugin, and add a code example to the documentation
+2. Add footprint generation to gdal plugin, and add a code example to the documentation  :white_check_mark:
 
 # API Change
 
@@ -58,3 +58,38 @@ The following new classes have been added to gt-moasic:
 ````
 TBD
 ````
+
+### Usage Examples 
+
+```java
+
+    //sample.ecw is a full world RGB dataset 
+    //a sample.wkt sidecar footprint contains a geometry which covers Africa
+    final File file = new File("/data/sample.ecw");
+    final URL url = file.toURI().toURL();
+    final BaseGDALGridCoverage2DReader reader = new ECWReader(url, null);
+
+    // Setting the footprint behavior
+    ParameterValue<String> footprint = AbstractGridFormat.FOOTPRINT_BEHAVIOR.createValue();
+    footprint.setValue(FootprintBehavior.Transparent.toString());
+
+    // Adding the footprint behavior parameter to apply transparency on footprint
+    GridCoverage2D gc = (GridCoverage2D) reader.read(new GeneralParameterValue[] { jai, footprint });
+    forceDataLoading(gc);
+
+    // Set a coordinate in Greenland
+    DirectPosition pointInGreenland = new DirectPosition2D(-43.3, 75.9);
+    byte[] pixel = new byte[4];
+    
+    // Assert point in Greenland is masked out (Transparent)
+    gc.evaluate(pointInGreenland, pixel);
+    assertTrue((pixel[3] & 0xFF) == 0); // Alpha channel is zero = transparent
+
+    // Set a coordinate in Africa
+    DirectPosition pointInAfrica = new DirectPosition2D(20, 0);
+
+    // Assert point in Africa isn't masked out
+    gc.evaluate(pointInAfrica, pixel);
+    assertTrue((pixel[3] & 0xFF) == 255); // Alpha channel is 255 = fully opaque
+}
+```
