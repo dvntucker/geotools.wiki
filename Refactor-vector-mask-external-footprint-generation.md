@@ -83,5 +83,4 @@ TBD
     // Assert point in Africa isn't masked out
     gc.evaluate(pointInAfrica, pixel);
     assertTrue((pixel[3] & 0xFF) == 255); // Alpha channel is 255 = fully opaque
-}
 ```
