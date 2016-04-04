@@ -128,7 +128,8 @@ public interface MultiLevelROI {
     public boolean isEmpty();
 
     /**
-     * This method returns a {@link Geometry} object containing the ROI footprint or, at least, its bounding box
+     * This method returns a {@link Geometry} object containing the ROI footprint 
+     * or, at least, its bounding box
      */
     public Geometry getFootprint();
 }
