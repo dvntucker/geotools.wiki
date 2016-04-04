@@ -5,7 +5,7 @@
 
 # Description
 
-The main goal of this work is to extract support for vector mask external footprint from ImageMosaic plugin so that it can be used by other coverage plugin too, as an instance the GDAL one as per GEOT-5385.
+The main goal of this work is to extract support for vector mask external footprint from ImageMosaic plugin so that it can be used by other coverage plugin too, as an instance the GDAL one as per [GEOT-5385](https://osgeo-org.atlassian.net/browse/GEOT-5385).
 Therefore, it is mainly a "move" of several Footprint related helper classes and related logic from ImageMosaic plugin to gt-coverage library, allowing to have footprint management classes available as main dependency for other plugins
  
 It is mainly a package renames work plus a set of refinements to adopt these capabilities in GDAL based readers.
@@ -171,8 +171,7 @@ public interface FootprintLoaderSpi {
     footprint.setValue(FootprintBehavior.Transparent.toString());
 
     // Adding the footprint behavior parameter to apply transparency on footprint
-    GridCoverage2D gc = (GridCoverage2D) reader.read(new GeneralParameterValue[] { jai,
-        footprint });
+    GridCoverage2D gc = (GridCoverage2D) reader.read(new GeneralParameterValue[] {footprint});
 
     // Set a coordinate in Greenland
     DirectPosition pointInGreenland = new DirectPosition2D(-43.3, 75.9);
