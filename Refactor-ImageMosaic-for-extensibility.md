@@ -67,8 +67,7 @@ The following interfaces and its default implementations will take take function
 ```Java
 /**
  * Configuration that tells us how to index a mosaic store.
- * Implementations are often responsible for a configuration file (xml or properties) on disk to which they
- * record their settings.
+ * Implementations are often responsible for a configuration file (for example xml or properties) on disk to which they record their settings.
  */
 public interface MosaicIndexConfiguration {
       /**
@@ -101,12 +100,39 @@ public interface MosaicIndexConfiguration {
  * Manages GranuleCatalogs. Create them and update them with new information.
  */
 public interface GranuleCatalogManager {
-      public void setCoverageName(String coverageName);
+      /**
+       * Set the mosaic index configuration used for managing the index.
+       */
       public void setMosaicIndexConfiguration(MosaicIndexConfiguration indexer);
 
+      /**
+       * Load or create a GranuleCatalog (use default datastore such as shapefile)
+       *
+       * @param coverageName the name of the coverage you want a granule catalog for
+       * @param create if true create a new catalog, otherwise an existing one is loaded
+       */
       GranuleCatalog loadGranuleCatalog(String coverageName, boolean create)
+
+      /**
+       * Load or create a GranuleCatalog from a datastore properties file
+       * 
+       * @param coverageName the name of the coverage you want a granule catalog for
+       * @param properties the datastore properties file
+       * @param create if true create a new catalog, otherwise an existing one is loaded
+       * @param hints for datastore
+       */
       GranuleCatalog loadGranuleCatalogFromDataStore(String coverageName, Properties properties, boolean create, Hints hints);
-      void updateCatalog(GranuleStore store, File file, String coverageName, GridCoverageReader reader, Transaction transaction);
+
+      /** 
+       * Update the catalog with a new granule (and add to the index).
+       *
+       * @param store the granulestore this coverage is being added to
+       * @param coverageName the name of the coverage the granule is added to
+       * @param file the file of the new granule
+       * @param reader the reader of the new granule
+       * @param transaction a transaction (allows multiple updates to happen in a single transaction)
+       */
+      void updateCatalog(GranuleStore store, String coverageName, File file, GridCoverageReader reader, Transaction transaction);
 }
 ```
 
@@ -121,11 +147,34 @@ public class ImageMosaic {
     String defaultName = null;
     Map<String, RasterManager> rasterManagers = new ConcurrentHashMap<String, RasterManager>();
 
-    public String getDefaultRasterManagerName();
+    /**
+     *  Get the name of the default coverage
+     */
+    public String getDefaultCoverageName();
 
+    /**
+     * Get the rastermanager for a particular coverage
+     *
+     * @param name the name of the coverage
+     */ 
     public RasterManager getRasterManager(String name);
-    public void removeRasterManager(String name, boolean forceDelete, boolean checkForReferences);
-    public RasterManager addRasterManager(final MosaicConfigurationBean configuration, final boolean init);
+
+    /**
+     * Remove a particular coverage: remove the rastermanager and data on disk associated with this coverage
+     *
+     * @param name the name of the coverage to be removed
+     * @param forcedelete delete any data (granules) left on disk for this coverage
+     * @param checkForReferences check if any granule is referred by other coverages, and prevent their complete deletion
+     */
+    public void removeCoverage(String name, boolean forceDelete, boolean checkForReferences);
+
+    /**
+     * Add a new coverage and create a rasterManager for it
+     * 
+     * @param configuration configuration for this coverage
+     * @param init if the Manager should be initialized.
+     */
+    public RasterManager addCoverage(final MosaicConfigurationBean configuration, final boolean init);
 
 
 }
@@ -134,6 +183,14 @@ public class ImageMosaic {
  * Decides how to harvest a new file into the store
  */
 public interface MosaicHarvester {
+     /**
+      * Harvest a source to a certain imagemosaic
+      * 
+      * @param mosaic the ImageMosaic
+      * @param defaultCoverage name of the default coverage
+      * @param source the source (a file, directory, ...)
+      * @param hints
+      */
      public void harvest(ImageMosaic mosaic, String defaultCoverage, Object source, Hints hints);
 }
 
