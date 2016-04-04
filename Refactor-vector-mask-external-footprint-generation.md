@@ -63,47 +63,6 @@ Summary of the interfaces moved or extracted from gt-imagemosaic to gt-coverage:
 
 ```java
 
-public interface FootprintGeometryProvider {
-
-    /**
-     * Retrieves the footprint. If a feature is specified, return the footprint from 
-     * the current granule representative feature as it comes from the index.
-     * @param feature the granule representative feature (if any). 
-     * Specifying a null feature will return a default footprint 
-     * (this is used in general for single-granule stores) 
-     */
-     Geometry getFootprint(SimpleFeature feature) throws IOException;
-
-    /**
-     * Close up the provider (in case it holds onto persistent resources such as files or
-     * database connections)
-     */
-    void dispose();
-}
-
-
-/**
- * Helper that loads a sidecar footprint file in a certain format
- */
-public interface FootprintLoader {
-
-    /**
-     * Tries to load the sidecar geometry given the granule path without extension.
-     * 
-     * @param pathNoExtension the granule path without extension
-     * @return The footprint, or null if the file was not found
-     * @throws Exception In case the file was found, but there were issues loading the geometry
-     */
-    Geometry loadFootprint(String pathNoExtension) throws Exception;
-}
-
-/**
- * Constructs a live FootprintLoader
- */
-public interface FootprintLoaderSpi {
-    FootprintLoader createLoader();
-}
-
 /**
  * A ROI provider that handles multi-scale ROI
  */
@@ -153,6 +112,48 @@ public interface MultiLevelROIProvider {
      */
     public void dispose();
 }
+
+public interface FootprintGeometryProvider {
+
+    /**
+     * Retrieves the footprint. If a feature is specified, return the footprint from 
+     * the current granule representative feature as it comes from the index.
+     * @param feature the granule representative feature (if any). 
+     * Specifying a null feature will return a default footprint 
+     * (this is used in general for single-granule stores) 
+     */
+     Geometry getFootprint(SimpleFeature feature) throws IOException;
+
+    /**
+     * Close up the provider (in case it holds onto persistent resources such as files or
+     * database connections)
+     */
+    void dispose();
+}
+
+
+/**
+ * Helper that loads a sidecar footprint file in a certain format
+ */
+public interface FootprintLoader {
+
+    /**
+     * Tries to load the sidecar geometry given the granule path without extension.
+     * 
+     * @param pathNoExtension the granule path without extension
+     * @return The footprint, or null if the file was not found
+     * @throws Exception In case the file was found, but there were issues loading the geometry
+     */
+    Geometry loadFootprint(String pathNoExtension) throws Exception;
+}
+
+/**
+ * Constructs a live FootprintLoader
+ */
+public interface FootprintLoaderSpi {
+    FootprintLoader createLoader();
+}
+
 ```
 
 ### Usage Examples 
