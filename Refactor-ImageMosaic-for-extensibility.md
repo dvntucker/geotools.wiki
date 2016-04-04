@@ -51,7 +51,7 @@ Voting:
 
 # Tasks
 
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is needed. Proposals that lack resources to be successful are unlikely to be approved._
 
 1. Update implementation
 2. Verify with test case
