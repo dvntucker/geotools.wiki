@@ -47,19 +47,19 @@ Voting:
 
 The following main interfaces and classes have been moved from gt-imagemosaic to gt-coverage:
 
-* [MultiLevelROI](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROI.html)
+* [*MultiLevelROI*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROI.html)
 * [MultiLevelROIGeometry](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometry.html)
-* [MultiLevelROIProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProvider.html)
+* [*MultiLevelROIProvider*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProvider.html)
 * [MultiLevelROIGeometryProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometryProvider.html)
 * [MultiLevelROIProviderFactory]
 (http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProviderFactory.html)
-* [FootprintGeometryProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/FootprintGeometryProvider.html)
+* [*FootprintGeometryProvider*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/FootprintGeometryProvider.html)
 * [SidecarFootprintProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/SidecarFootprintProvider.html)
 * [FootprintBehavior](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/FootprintBehavior.html)
 * [ReadType](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/ReadType.html)
 
 
-Summary of the interfaces moved into gt-coverage:
+Summary of the interfaces moved or extracted from gt-imagemosaic to gt-coverage:
 
 ```java
 
