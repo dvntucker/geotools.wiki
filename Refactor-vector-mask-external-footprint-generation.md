@@ -61,7 +61,8 @@ The following main interfaces and classes have been moved from gt-imagemosaic to
 
 Summary of the interfaces moved into gt-coverage:
 
-````
+```java
+
 public interface FootprintGeometryProvider {
 
     /**
