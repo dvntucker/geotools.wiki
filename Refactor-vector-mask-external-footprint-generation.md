@@ -50,7 +50,6 @@ The following main interfaces and classes have been moved from gt-imagemosaic to
 * [*MultiLevelROI*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROI.html)
 * [*MultiLevelROIProvider*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProvider.html)
 * [*FootprintGeometryProvider*](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/FootprintGeometryProvider.html)
-
 * [MultiLevelROIGeometry](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometry.html)
 * [MultiLevelROIGeometryProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometryProvider.html)
 * [MultiLevelROIProviderFactory]
