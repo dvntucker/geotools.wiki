@@ -40,16 +40,118 @@ Voting:
 
 # Tasks
 
-1. Refactor classes to gt-coverage, and document
-2. Add footprint generation to gdal plugin, and add a code example to the documentation  :white_check_mark:
+1. Refactor classes to gt-coverage, and document :white_check_mark:
+2. Add footprint generation to gdal plugin, and add a code example to the documentation :white_check_mark:
 
 # API Change
 
-The following new classes have been added to gt-moasic:
+The following main interfaces and classes have been moved from gt-imagemosaic to gt-coverage:
+
+* [MultiLevelROI](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROI.html)
+* [MultiLevelROIGeometry](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometry.html)
+* [MultiLevelROIProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProvider.html)
+* [MultiLevelROIGeometryProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIGeometryProvider.html)
+* [MultiLevelROIProviderFactory]
+(http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/MultiLevelROIProviderFactory.html)
+* [FootprintGeometryProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/FootprintGeometryProvider.html)
+* [SidecarFootprintProvider](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/catalog/SidecarFootprintProvider.html)
+* [FootprintBehavior](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/FootprintBehavior.html)
+* [ReadType](http://docs.geotools.org/latest/javadocs/org/geotools/gce/imagemosaic/ReadType.html)
+
+
+Summary of the interfaces moved into gt-coverage:
 
 ````
-TBD
-````
+public interface FootprintGeometryProvider {
+
+    /**
+     * Retrieves the footprint. If a feature is specified, return the footprint from 
+     * the current granule representative feature as it comes from the index.
+     * @param feature the granule representative feature (if any). 
+     * Specifying a null feature will return a default footprint 
+     * (this is used in general for single-granule stores) 
+     */
+     Geometry getFootprint(SimpleFeature feature) throws IOException;
+
+    /**
+     * Close up the provider (in case it holds onto persistent resources such as files or
+     * database connections)
+     */
+    void dispose();
+}
+
+
+/**
+ * Helper that loads a sidecar footprint file in a certain format
+ */
+public interface FootprintLoader {
+
+    /**
+     * Tries to load the sidecar geometry given the granule path without extension.
+     * 
+     * @param pathNoExtension the granule path without extension
+     * @return The footprint, or null if the file was not found
+     * @throws Exception In case the file was found, but there were issues loading the geometry
+     */
+    Geometry loadFootprint(String pathNoExtension) throws Exception;
+}
+
+/**
+ * Constructs a live FootprintLoader
+ */
+public interface FootprintLoaderSpi {
+    FootprintLoader createLoader();
+}
+
+/**
+ * A ROI provider that handles multi-scale ROI
+ */
+public interface MultiLevelROI {
+ 
+    /**
+     * Returns a transformed ROI based on the input parameters
+     * 
+     * @param at AffineTransformation
+     * @param imageIndex Overview level used for extracting the correct image overview
+     * @param imgBounds ImageBounds to set for Raster ROIs
+     * @param readType {@link ReadType} object indicating how the image file must be read. 
+     *        This may be useful for raster ROIs
+     * @return a {@link ROI} object
+     */
+    public ROI getTransformedROI(AffineTransform at, int imageIndex, Rectangle imgBounds, 
+                                 ImageReadParam params, ReadType readType);
+
+    /**
+     * Checks if the provided {@link MultiLevelROI} object is empty or not
+     */
+    public boolean isEmpty();
+
+    /**
+     * This method returns a {@link Geometry} object containing the ROI footprint or, at least, its bounding box
+     */
+    public Geometry getFootprint();
+}
+
+/**
+ * Provider used for generating a {@link MultiLevelROI} object from a granule
+ */
+public interface MultiLevelROIProvider {
+
+    /**
+     * Returns a {@link MultiLevelROI} object from a granule
+     * 
+     * @param sf {@link SimpleFeature} related to a granule (if several are available). 
+     *     Specifying a null feature should return the default provider. 
+     * @throws IOException
+     */
+    public MultiLevelROI getMultiScaleROI(SimpleFeature sf) throws IOException;
+
+    /**
+     * Optional method to call for disposing the Provider
+     */
+    public void dispose();
+}
+```
 
 ### Usage Examples 
 
