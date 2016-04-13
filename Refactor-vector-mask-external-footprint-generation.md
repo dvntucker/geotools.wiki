@@ -23,9 +23,9 @@ References:
 Choose one of:
 
 * [ ] Under Discussion
-* [x] In Progress
-* [ ] Completed
-* [ ] Rejected,
+* [ ] In Progress
+* [x] Completed
+* [ ] Rejected
 * [ ] Deferred
 
 Voting:
