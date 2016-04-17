@@ -14,7 +14,7 @@ This refactoring introduces/documents new API Interfaces and Default implementat
 * to allow customized index creation
 * customize index attribute generation (used during index creation or when individual granules are added)
 * different harvest strategy (example use for mask generation, navigating deep folder structures)
-* to replace the default direct granule access with a renderable graph (for reprojection)
+* support resampling of rasters into common CRS for mosaic operation
 
 In addition to the above examples we hope these new interfaces can provide options for additional creativety.
 
@@ -166,7 +166,7 @@ public class ImageMosaic {
      * @param forcedelete delete any data (granules) left on disk for this coverage
      * @param checkForReferences check if any granule is referred by other coverages, and prevent their complete deletion
      */
-    public void removeCoverage(String name, boolean forceDelete, boolean checkForReferences);
+    public void removeRaster(String name, boolean forceDelete, boolean checkForReferences);
 
     /**
      * Add a new coverage and create a rasterManager for it
@@ -174,8 +174,7 @@ public class ImageMosaic {
      * @param configuration configuration for this coverage
      * @param init if the Manager should be initialized.
      */
-    public RasterManager addCoverage(final MosaicConfigurationBean configuration, final boolean init);
-
+    public RasterManager addRaster(final MosaicConfigurationBean configuration, final boolean init);
 
 }
 
