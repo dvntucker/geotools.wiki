@@ -40,13 +40,15 @@ References:
 
 Since there are many options on the table the voting for this proposal will involve voting for the options each PSC member prefers. Each PSC member should rank options A through D in order of preference.
 
-| Andrea Aime |  |
-| Ben Caradoc-Davies |  |
-| Christian Mueller | |
-| Ian Turton | |
-| Justin Deoliveira | C,B,D,A |
-| Jody Garnett | |
-| Simone Giannecchini | |
+| Member      | Preferences|
+|-------------|---|
+| Andrea Aime |   |
+| Ben Caradoc-Davies |   |
+| Christian Mueller |   |
+| Ian Turton |   |
+| Justin Deoliveira | C, B, D, A |
+| Jody Garnett |   |
+| Simone Giannecchini |   |
 
 # Status
 
