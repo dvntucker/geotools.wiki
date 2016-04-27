@@ -44,7 +44,7 @@ Since there are many options on the table the voting for this proposal will invo
 | Ben Caradoc-Davies |  |
 | Christian Mueller | |
 | Ian Turton | |
-| Justin Deoliveira | C, |
+| Justin Deoliveira | C,B,D,A |
 | Jody Garnett | |
 | Simone Giannecchini | |
 
