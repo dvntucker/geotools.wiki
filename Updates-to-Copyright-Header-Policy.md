@@ -16,7 +16,7 @@ The goal of this proposal is to strike a better balance between convenience and 
 
 There have been a number of suggestions put forward. The following is a list of choices for moving forward.
 
-## A. Do Nothing
+## A. Do nothing
 
 Keep our current policy in tact.
 
