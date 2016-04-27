@@ -20,7 +20,7 @@ There have been a number of suggestions put forward. The following is a list of 
 
 Keep our current policy in tact.
 
-## B. Update the date only when an "significant" event occurs
+## B. Update only when an "significant" event occurs
 
 This involves updating the copyright only when an event that impacts copyright occurs. This would mean some sort of copyright transfer, or if a class is significantly rewritten. 
 
@@ -35,6 +35,18 @@ This would involve adding a post commit hook to do the update automatically.
 References:
 
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Copyright-header-policy-td5262448.html)
+
+# Voting
+
+Since there are many options on the table the voting for this proposal will involve voting for the options each PSC member prefers. Each PSC member should rank options A through D in order of preference.
+
+| Andrea Aime |  |
+| Ben Caradoc-Davies |  |
+| Christian Mueller | |
+| Ian Turton | |
+| Justin Deoliveira | C, |
+| Jody Garnett | |
+| Simone Giannecchini | |
 
 # Status
 
