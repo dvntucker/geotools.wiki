@@ -43,7 +43,7 @@ Since there are many options on the table the voting for this proposal will invo
 
 | Member      | Preferences|
 |-------------|---|
-| Andrea Aime |   |
+| Andrea Aime | B, D, A, C  |
 | Ben Caradoc-Davies |   |
 | Christian Mueller |   |
 | Ian Turton |   |
