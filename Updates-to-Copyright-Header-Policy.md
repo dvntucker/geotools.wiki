@@ -35,6 +35,7 @@ This would involve adding a post commit hook to do the update automatically.
 References:
 
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Copyright-header-policy-td5262448.html)
+* [geowebcache pull request discussion](https://github.com/GeoWebCache/geowebcache/pull/355) (informative)
 
 # Voting
 
