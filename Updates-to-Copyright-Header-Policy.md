@@ -46,7 +46,7 @@ Since there are many options on the table the voting for this proposal will invo
 | Andrea Aime | B, D, A, C  |
 | Ben Caradoc-Davies | C, B, D, A |
 | Christian Mueller |   |
-| Ian Turton | D,B,C,A  |
+| Ian Turton | D,C,B,A  |
 | Justin Deoliveira | C, B, D, A |
 | Jody Garnett |   |
 | Simone Giannecchini |   |
