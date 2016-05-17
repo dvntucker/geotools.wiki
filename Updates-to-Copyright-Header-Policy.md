@@ -49,7 +49,7 @@ Since there are many options on the table the voting for this proposal will invo
 | Ian Turton | D, C, B, A  |
 | Justin Deoliveira | C, B, D, A |
 | Jody Garnett |   |
-| Simone Giannecchini |   |
+| Simone Giannecchini | D, C, B, A   |
 
 # Status
 
