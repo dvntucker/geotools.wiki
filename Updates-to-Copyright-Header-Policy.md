@@ -55,11 +55,81 @@ Since there are many options on the table the voting for this proposal will invo
 
 This is a compromise proposal base on voting showing both a PSC split on having copyright headers, and support for any option that does not require change to the header on every commit.
 
-* Apply OSGeo copyright on contribution
-** Easy for new files - use standard header with file creation date
-** Okay for transfer - respect initial header and update with line for OSGeo and contribution date
+* Apply OSGeo copyright on creation/contribution
 
-See [What about the header](http://docs.geotools.org/latest/developer/conventions/code/style.html#but-what-about-the-header) in the developers guide for examples.
+The examples in [What about the header](http://docs.geotools.org/latest/developer/conventions/code/style.html#but-what-about-the-header) in the developers guide will need to be paired down to the following:
+
+* If the code is being created by you strictly for the GeoTools project it should be a copy and paste, followed filling in the current year.
+    
+  ````  
+  /*
+   *    GeoTools - The Open Source Java GIS Toolkit
+   *    http://geotools.org
+   *
+   *    (C) 2016, Open Source Geospatial Foundation (OSGeo)
+   *
+   *    This library is free software; you can redistribute it and/or
+   *    modify it under the terms of the GNU Lesser General Public
+   *    License as published by the Free Software Foundation;
+   *    version 2.1 of the License.
+   *
+   *    This library is distributed in the hope that it will be useful,
+   *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+   *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   *    Lesser General Public License for more details.
+   */
+   ````
+
+  The above code reflects a file that was created in 2016 and explicitly contributed to the GeoTools project (the Open Source Geospatial Foundation is our legal entity holding the copywrite). The file is being made available under the LGPL License (which is included in our project documentation and downloads).
+
+* The header for all demo code is:
+
+  ````
+  /*
+   *    GeoTools - The Open Source Java GIS Toolkit
+   *    http://geotools.org
+   *
+   *    (C) 2016, Open Source Geospatial Foundation (OSGeo)
+   *
+   *    This file is hereby placed into the Public Domain. This means anyone is
+   *    free to do whatever they wish with this file. Use it well and enjoy!
+   */
+  ````
+
+  In this case we are placing the demo code into the public domain so people can cut and paste the examples into their own code as they are learning.
+
+* When reusing code from another LGPL project reflect the prior organizations that were custodians of the code::
+   
+  ````
+   /*
+    *    GeoTools - The Open Source Java GIS Toolkit
+    *    http://geotools.org
+    *
+    *    (C) 2006, Open Source Geospatial Foundation (OSGeo)
+    *    (C) 2002, Navel Ltd.
+    *
+    *    This library is free software; you can redistribute it and/or
+    *    modify it under the terms of the GNU Lesser General Public
+    *    License as published by the Free Software Foundation;
+    *    version 2.1 of the License.
+    *
+    *    This library is distributed in the hope that it will be useful,
+    *    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    *    Lesser General Public License for more details.
+    */
+  ````
+
+   The the above example from the gt-caching module some of the spatial index functionality has been produced using of code from Navel Ltd that was published under the LGPL license in 2002. The work was contributed to GeoTools in 2006.
+
+* When reusing code published under another license do not modify the initial header at all; add the geotools header on top.
+
+  * [DateUtil.java](http://docs.geotools.org/latest/developer/_downloads/DateUtil.java)
+  
+  Based on the license restrictions you may need to add some credits to the GeoTools user guide; and list the license.
+  
+  * [user guide license page](http://docs.geotools.org/latest/userguide/welcome/license.html) lists all licenses 
+  * [gt-main license page](http://docs.geotools.org/latest/userguide/library/main/index.html) lists license for DataUtil.java
 
 # Status
 
