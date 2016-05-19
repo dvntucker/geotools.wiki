@@ -48,7 +48,7 @@ Since there are many options on the table the voting for this proposal will invo
 | Christian Mueller |   |
 | Ian Turton | D, C, B, A  |
 | Justin Deoliveira | C, B, D, A |
-| Jody Garnett |   |
+| Jody Garnett | B, D, A, C  |
 | Simone Giannecchini | D, C, B, A   |
 
 # Status
