@@ -85,21 +85,23 @@ public interface MosaicIndexConfiguration {
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
       
-      //Currently handled in the CatalogManagerImpl.createDefaultSchema. This will allow users to customize the index schema.
+      // Currently handled in the CatalogManagerImpl.createDefaultSchema. This
+      // will allow users to customize the index schema.
 
       /**
        * Used to access custom attributes during index generation.
        */
       List<PropertiesCollector> getPropertiesCollectors();
-      // Currently the PropertiesCollector list is either created by SPI or from configuration in
-      // the store properties file. This will allow greater flexibility in providing PropertiesCollectors
-      // to the index creation.
+      // Currently the PropertiesCollector list is either created by SPI or from
+      // configuration in the store properties file. This will allow greater
+      // flexibility in providing PropertiesCollectors to the index creation.
 
       /** 
        * Create a reader from a granule.
        */
       GridCoverage2DReader getReader(SimpleFeature reader);
-      // Now the GridCoverage2DReader is created just by the usual AbstractGridFormat.findFormat method.
+      // Now the GridCoverage2DReader is created just by the usual
+      // AbstractGridFormat.findFormat method.
       // This will give clients they ability to customize coverage reader creation.
 
       /**
