@@ -16,14 +16,16 @@ This refactoring introduces and documents interfaces (and default implementation
 * support on-the-fly operations on mosaic granules. 
 
 These API updates open up gt-imagemosaic for additional use-cases that may not be appropriate for the mainstream plugin, but are of interest to users:
-- Use Case 1: Support on-the-fly reprojection allowing granules in different spatial reference systems to be combined
-- Use Case 2: Customized granule harvesting allowing recursive folder traversal during harvesting
-- Use Case 3: Customized index generation allowing additional attributes to be generated during harvesting
+
+- **Use Case 1**: Support on-the-fly reprojection allowing granules in different spatial reference systems to be combined
+- **Use Case 2**: Customized granule harvesting allowing recursive folder traversal during harvesting
+- **Use Case 3**: Customized index generation allowing additional attributes to be generated during harvesting
 
 References:
 
 * [geotools-devel: ImageMoasic API refactor proposal](http://osgeo-org.1560.x6.nabble.com/gt-coverage-refactorings-tt5259035.html)
 * [geotools-devel: On-the-fly reprojection in ImageMosaic](http://osgeo-org.1560.x6.nabble.com/On-the-fly-reprojection-in-ImageMosaic-tt5260919.html)
+
 # Status
 
 Choose one of:
