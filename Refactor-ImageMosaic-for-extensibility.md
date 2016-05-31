@@ -5,11 +5,9 @@
 
 # Description
 
-The gt-mosaic plugin provides a lot of infrastructure to present the use of the JAI/JAI-EXT Moasic operation as an easy to use coverage format.
+The gt-mosaic plugin provides a infrastructure to present the use of the JAI/JAI-EXT Moasic operation as an easy to use coverage format. This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make additional coverage formats.
 
-This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make several coverage formats.
-
-This refactoring introduces/documents new API Interfaces and Default implementations to configure additional ImageMosaicReader functionality:
+This refactoring introduces and documents interfaces and default implementations to configure behaviour:
 
 * to allow customized index creation
 * customize index attribute generation (used during index creation or when individual granules are added)
@@ -17,13 +15,12 @@ This refactoring introduces/documents new API Interfaces and Default implementat
 * support resampling of rasters into common CRS for mosaic operation
 * support on-the-fly operations on mosaic granules. 
 
-These API updates should open up gt-imagemosaic to more experimental features that may not be appropriate for the mainstream plugin,
-but may be of interest to some users (eg. on-the-fly reprojection, customized granule harvesting, custom index generation) 
+These API updates should open up gt-imagemosaic to more experimental features that may not be appropriate for the mainstream plugin, but may be of interest to some users (eg. on-the-fly reprojection, customized granule harvesting, custom index generation) 
 
 References:
 
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/gt-coverage-refactorings-tt5259035.html)
-
+* [geotools-devel: ImageMoasic API refactor proposal](http://osgeo-org.1560.x6.nabble.com/gt-coverage-refactorings-tt5259035.html)
+* [geotools-devel: On-the-fly reprojection in ImageMosaic](http://osgeo-org.1560.x6.nabble.com/On-the-fly-reprojection-in-ImageMosaic-tt5260919.html)
 # Status
 
 Choose one of:
@@ -48,12 +45,21 @@ Voting:
 
 _This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is needed. Proposals that lack resources to be successful are unlikely to be approved._
 
-1. Update implementation
-2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
-   * Update the user guide with code example
+1. DT: Introduce API on feature branch image_mosaic_api 
+   
+   * JG: Initial review
+   * ??: Final review and merge (subject to this proposal being accepted)
+
+2. DT: Refactor image mosaic internals to api.
+   
+   * DT: Integration testing with full geoserver build
+   * ??: Review and merge
+
+3. DT: Rework gt-dem into gt-dynamic-moasic
+   
+   * Rename as gt-dynamic-moasic
+   * migrate functionality from RnD branches to community module
+   * test coverage and documentation requirements
 
 # API Change
 
