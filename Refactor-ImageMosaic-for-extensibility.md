@@ -1,6 +1,6 @@
 * Contact: [NielsCharlier](https://github.com/NielsCharlier), [Devon Tucker](https://github.com/dvntucker)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5392>
-* TLDR: Refactor ImageMosaic to make more extendible
+* TLDR: Refactor ImageMosaic for improved extensibility
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
 
 # Description
@@ -15,15 +15,10 @@ This refactoring introduces/documents new API Interfaces and Default implementat
 * customize index attribute generation (used during index creation or when individual granules are added)
 * different harvest strategy (example use for mask generation, navigating deep folder structures)
 * support resampling of rasters into common CRS for mosaic operation
+* support on-the-fly operations on mosaic granules. 
 
-In addition to the above examples we hope these new interfaces can provide options for additional creativety.
-
-The general goal is "separation of concerns" so we can easily choose which parts to reuse and which to reimplement when we want to make a new store.
-
-We are unsure if this functionality should be:
-
-* added to gt-coverage for reuse in a smaller gt-imagemosaic module, gt-imagepyramid and gt-dem
-* added to gt-imagemosaic as formal public api for reuse by gt-imagepyramid and gt-dem
+These API updates should open up gt-imagemosaic to more experimental features that may not be appropriate for the mainstream plugin,
+but may be of interest to some users (eg. on-the-fly reprojection, customized granule harvesting, custom index generation) 
 
 References:
 
@@ -36,7 +31,7 @@ Choose one of:
 * [x] Under Discussion
 * [ ] In Progress
 * [ ] Completed
-* [ ] Rejected,
+* [ ] Rejected
 * [ ] Deferred
 
 Voting:
@@ -62,7 +57,7 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 # API Change
 
-The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely encapsulate the current Indexer class (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
+The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely encapsulate the current index creation configuration class (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
 
 ```Java
 /**
@@ -71,31 +66,52 @@ The following interfaces and its default implementations will take take function
  */
 public interface MosaicIndexConfiguration {
       /**
-       * Create a schema given a coverage name and CRS.
+       * Create a schema given a coverage name and CRS. 
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
+      
+```
+Currently handled in the CatalogManagerImpl.createDefaultSchema. This will allow users to customize the index schema.
 
+```Java 
+      
       /**
        * Used to access custom attributes during index generation.
        */
-      Collection<PropertiesCollector> getPropertiesCollectors();
+      List<PropertiesCollector> getPropertiesCollectors();
+      
+```
 
+Currently the PropertiesCollector list is either created by SPI or from configuration in the store properties file.
+This will allow greater flexibility in providing PropertiesCollectors to the index creation.
+
+```Java
       /** 
        * Create a reader from a granule.
        */
       GridCoverage2DReader getReader(SimpleFeature reader);
+      
+```
+Now the GridCoverage2DReader is created just by the usual AbstractGridFormat.findFormat method. This will give clients they ability to customize coverage reader creation.
 
+```Java
       /**
        * Return the order of the granules
        */
       SortBy[] getOrder(String name);
+```
+SortBy is currently handled as a GeneralParameterValue for the reader.
+
+```Java
 
       /**
        * Access configuration parameter (see Prop).
        */
       String getParameter(Prop prop);
 }
+```
 
+```Java
 /**
  * Manages GranuleCatalogs. Create them and update them with new information.
  */
@@ -201,5 +217,138 @@ public class ImageMosaicReader() extends AbstractGridCoverage2DReader implements
      private ImageMosaic mosaic;
      
      ...
+}
+```
+
+## Delegate coverage acceptance/rejection to a predicate object.
+Currently the ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs). With these
+API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process. Whether a raster should be included or excluded from a mosaic should be delegated to a predicate object.
+
+Current:
+```Java
+  ImageMosaicConfigHandler {
+    void updateConfiguration() {
+      ...
+      ///just an example of current code
+      if (Utils.checkColorModels(colorModel, palette, actualCM)) {
+        eventHandler.fireFileEvent(Level.INFO, fileBeingProcessed, false, "Skipping image "
+                + fileBeingProcessed + " because color models do not match.",
+                (((fileIndex + 1) * 99.0) / numFiles));
+        return;
+      }
+    }
+  }
+```
+
+Proposed:
+```Java
+    public interface CoverageInclusionPredicate {
+      public boolean shouldAccept(GridCoverage2DReader coverage, String coverageName, File fileBeingProcessed, MosaicConfigurationBean config);
+    }
+    
+    ImageMosaicConfigHandler {
+      void updateConfiguration() {
+        ...
+        //delegate acceptance/rejection
+        if (!shouldAccept(coverage, coverageName, fileBeingProcessed, config)) {
+          return null;
+        }
+      }
+    }
+```
+
+The CoverageInclusionPredicate will then be part of the new ImageMosaic API for mosaic creation.
+
+## Pre-process Granule Footprint Before Indexing
+Footprints are now currently taken directly from the coverage reader. Since one of the motivations of this API change is to introduce on-the-fly 
+reprojection, we may need to do things such as homogenize the footprints of the granules for indexing. This interface will provide a means of
+pre-processing the granule footprint before indexing.
+
+```Java
+  public interface FootprintProcessor {
+    public Geometry getFinalFootprint(MosaicConfigurationBean config, GridCoverage2DReader coverage);
+  }
+```
+
+This will be used in  ```ImageMosaicConfigHandler.updateCatalog```.
+
+## Generalize Mosaicking per GranuleCollector
+To support something like on-the-fly reprojection we need a mechanism to collect granules that may need to be processed together before
+final mosaicking (for example, to mosaic all granules in a certain projection before mosaicking in the target projection). ImageMosaic already
+does this to a certain extent with multidimensional coverages, mosaicking for each single dimension and then mosaicking the result.
+
+In the refactored API each GranuleCollector will contain knowledge about how to pre-mosaic its own elements which, inverting the current behaviour.
+
+For example, currently ```RasterLayerResponse.MosaicProducer.produce()``` iterates through GranuleCollectors to pre-mosaic granules:
+
+```Java
+for (GranuleCollector collector : granuleCollectors) {
+  ...
+  final MosaicElement preparedMosaic = new Mosaicker(collector.collectGranules(),
+          MergeBehavior.FLAT).createMosaic();
+  ...
+}
+```
+
+The refactored ImageMosaic will invert this responsibility:
+
+```Java
+  final MosaicElement finalMosaic = granuleCollector.createMosaic();
+```
+
+This will allow a GranuleCollector to be configured with a pre-mosaicking strategy to allow things like the current multidimensional stack mosaicking or
+future reprojecting mosaicking.
+
+## Update GranuleCollector to a tree-like hierarchy
+Right now GranuleCollector are just stored in a list, and the MosaicProducer iterates over this list and stops at the first one that accepts the GranuleDescriptor. This will change to one configurable GranuleCollector that may or may not delegate to child collectors.
+
+``` java
+private MosaicProducer {
+
+    private MosaicOutput visit() {
+    
+        ...
+        for (GranuleCollector granuleCollector : granuleCollectors) {
+        
+            if (collector.accept(granuleDescriptor)) {
+            
+                ...
+            }
+        }
+    }
+}
+```
+
+This will simplify to:
+``` java
+private MosaicProducer {
+
+    private MosaicOutput visit() {
+    
+        ...
+        collector.accept(granuleDescriptor);
+    }
+}
+
+```
+
+While the default GranuleCollector will most likely just delegate to a list of child Collectors based on Filters the way the current implementation works.
+
+## Enhance the GranuleDescriptor and GranuleCatalogVisitor interfaces
+GranuleDescriptor will need to ability to contain arbitrary properties that downstream code may need.
+
+``` java
+public GranuleDescriptor {
+
+    private Map<String, Object> properties;
+}
+```
+
+The GranuleCatalogVisitor interface could also be tightened up. Currently it takes an arbitrary object along with the GranuleDescriptor. In practice this "companion" object is only ever Null or the Feature in question. This interface will be updated to match that in order to have stronger static guarantees about the interface.
+
+``` java
+public interface GranuleCatalogVisitor {
+
+    public visit(GranuleDescriptor descriptor, Feature feature);
 }
 ```
