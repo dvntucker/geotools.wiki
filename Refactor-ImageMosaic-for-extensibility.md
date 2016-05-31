@@ -63,7 +63,11 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 # API Change
 
-The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely encapsulate the current index creation configuration class (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
+The following API changes have been identified:
+
+## Index Generation
+
+The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely *encapsulate the index creation configuration class* (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
 
 ```Java
 /**
@@ -76,39 +80,28 @@ public interface MosaicIndexConfiguration {
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
       
-```
-Currently handled in the CatalogManagerImpl.createDefaultSchema. This will allow users to customize the index schema.
+      //Currently handled in the CatalogManagerImpl.createDefaultSchema. This will allow users to customize the index schema.
 
-```Java 
-      
       /**
        * Used to access custom attributes during index generation.
        */
       List<PropertiesCollector> getPropertiesCollectors();
-      
-```
+      // Currently the PropertiesCollector list is either created by SPI or from configuration in
+      // the store properties file. This will allow greater flexibility in providing PropertiesCollectors
+      // to the index creation.
 
-Currently the PropertiesCollector list is either created by SPI or from configuration in the store properties file.
-This will allow greater flexibility in providing PropertiesCollectors to the index creation.
-
-```Java
       /** 
        * Create a reader from a granule.
        */
       GridCoverage2DReader getReader(SimpleFeature reader);
-      
-```
-Now the GridCoverage2DReader is created just by the usual AbstractGridFormat.findFormat method. This will give clients they ability to customize coverage reader creation.
+      // Now the GridCoverage2DReader is created just by the usual AbstractGridFormat.findFormat method.
+      // This will give clients they ability to customize coverage reader creation.
 
-```Java
       /**
        * Return the order of the granules
        */
       SortBy[] getOrder(String name);
-```
-SortBy is currently handled as a GeneralParameterValue for the reader.
-
-```Java
+      // SortBy is currently handled as a GeneralParameterValue for the reader.
 
       /**
        * Access configuration parameter (see Prop).
