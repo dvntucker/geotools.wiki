@@ -7,15 +7,18 @@
 
 The gt-mosaic plugin provides a infrastructure to present the use of the JAI/JAI-EXT Moasic operation as an easy to use coverage format. This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make additional coverage formats.
 
-This refactoring introduces and documents interfaces and default implementations to configure behaviour:
+This refactoring introduces and documents interfaces (and default implementations) to configure behaviour:
 
-* to allow customized index creation
+* for customized index creation
 * customize index attribute generation (used during index creation or when individual granules are added)
 * different harvest strategy (example use for mask generation, navigating deep folder structures)
 * support resampling of rasters into common CRS for mosaic operation
 * support on-the-fly operations on mosaic granules. 
 
-These API updates should open up gt-imagemosaic to more experimental features that may not be appropriate for the mainstream plugin, but may be of interest to some users (eg. on-the-fly reprojection, customized granule harvesting, custom index generation) 
+These API updates open up gt-imagemosaic for additional use-cases that may not be appropriate for the mainstream plugin, but are of interest to users:
+- Use Case 1: Support on-the-fly reprojection allowing granules in different spatial reference systems to be combined
+- Use Case 2: Customized granule harvesting allowing recursive folder traversal during harvesting
+- Use Case 3: Customized index generation allowing additional attributes to be generated during harvesting
 
 References:
 
@@ -48,12 +51,12 @@ _This section is used to make sure your proposal is complete (did you remember d
 1. DT: Introduce API on feature branch image_mosaic_api 
    
    * JG: Initial review
-   * ??: Final review and merge (subject to this proposal being accepted)
+   * :warning: Final review and merge (subject to this proposal being accepted)
 
 2. DT: Refactor image mosaic internals to api.
    
    * DT: Integration testing with full geoserver build
-   * ??: Review and merge
+   * :warning: Review and merge
 
 3. DT: Rework gt-dem into gt-dynamic-moasic
    
