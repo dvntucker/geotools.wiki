@@ -74,14 +74,19 @@ The following API changes have been identified:
 
 Refactor to completely *encapsulate the index creation configuration class* (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided.
 
-* After:  This refactor gathers up responsibilities that are currently handled by ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  
+* Before: The responsibility of index creation is split across several classes ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader). 
 
-  MosaicIndexConfiguration responsibilities:
+  * Creation of index schema was handled by CatalogManagerImpl.createDefaultSchema
+  * List of properties collectors() provided by service provider plugin (SPI) or from configuration in the store properties file. 
+  * GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
+  * Sort by order was handled as GeneralParameterValue for the reader
+
+* After:  This refactor gathers up index creation responsibilities into MosaicIndexConfiguration:
   
-  * createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
-  * getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently   the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
-  * getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the > GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
-  * getOrder(name): Currently handled as a GeneralParameterValue for the reader
+  * createSchema(name,crs): allows customization of index schema
+  * getPropertiesCollectors(): allows greater flexibility in providing PropertiesCollectors to the index creation
+  * getReader(reader): Provide clients the ability to customize coverage reader creation
+  * getOrder(name): provides sort order
 
 Proposed MosaicIndexConfiguration:
 
