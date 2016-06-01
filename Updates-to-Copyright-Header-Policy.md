@@ -136,7 +136,7 @@ The examples in [What about the header](http://docs.geotools.org/latest/develope
 Choose one of:
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
@@ -146,9 +146,9 @@ Voting:
 * Andrea Aime +1
 * Ben Caradoc-Davies +1
 * Christian Mueller
-* Ian Turton
+* Ian Turton +1
 * Justin Deoliveira +1
 * Jody Garnett +1
-* Simone Giannecchini
+* Simone Giannecchini +1
 
 # Tasks
