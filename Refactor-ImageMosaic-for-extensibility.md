@@ -233,8 +233,12 @@ public class ImageMosaicReader() extends AbstractGridCoverage2DReader implements
 
 ## Delegate coverage acceptance/rejection to a predicate object
 
-Currently the ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs). With these
-API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process. Whether a raster should be included or excluded from a mosaic should be delegated to a predicate object.
+Introduce ImageMosaicConfigHandler to allow plugins to control which rasters can be harvested:
+
+* Before: ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
+* After: Whether a raster should be included or excluded from a mosaic is delegated to a predicate object.
+
+With these API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process.
 
 Current:
 ```Java
@@ -272,9 +276,11 @@ Proposed:
 The CoverageInclusionPredicate will then be part of the new ImageMosaic API for mosaic creation.
 
 ## Pre-process Granule Footprint Before Indexing
-Footprints are now currently taken directly from the coverage reader. Since one of the motivations of this API change is to introduce on-the-fly 
-reprojection, we may need to do things such as homogenize the footprints of the granules for indexing. This interface will provide a means of
-pre-processing the granule footprint before indexing.
+
+Since one of the motivations of this API change is to introduce on-the-fly reprojection, we may need to do things such as homogenize the footprints of the granules for indexing.
+
+* Before: Footprints were taken directly from the coverage reader.
+* After: This interface will provides a means of pre-processing the granule footprint before indexing
 
 ```Java
   public interface FootprintProcessor {
