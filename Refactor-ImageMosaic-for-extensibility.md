@@ -76,12 +76,12 @@ Refactor to completely *encapsulate the index creation configuration class* (ins
 
 This refactor gathers up responsibilities that are currently handled by ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  
 
-MosaicIndexConfiguration responsibilities:
-
-* createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
-* getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
-* getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
-* getOrder(name): Currently handled as a GeneralParameterValue for the reader
+> MosaicIndexConfiguration responsibilities:
+> 
+> * createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
+> * getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently > the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
+> * getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the > GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
+> * getOrder(name): Currently handled as a GeneralParameterValue for the reader
 
 ```Java
 /**
@@ -116,7 +116,7 @@ public interface MosaicIndexConfiguration {
 }
 ```
 
-GranuleCatalogManager:
+CatalogManager configured with MosaicIndexConfiguration (and renamed to GranuleCatalogManager).
 
 ```Java
 /**
@@ -159,7 +159,11 @@ public interface GranuleCatalogManager {
 }
 ```
 
-The following interfaces and classes will take over functionality that is currently inside the ImageMosaicReader. We want to separate the harvesting process from the mosaic creation logic. Instead of passing on the ImageMosaicReader as 'parent' to several other classes (such as RasterManager), which is only done to retrieve data but thereby forcing the use of the ImageMosaicReader (and all its specifics about harvesting etc), we will instead pass on the ImageMosaic class, keeping the reader out of all other classes needed to produce the mosaic.
+We want to separate the harvesting process from the mosaic creation logic, refactoring so that direct use of ImageMoasicReader is not required:
+* Before: RasterManager received a 'parent' ImageMosaicReader to retrieve data. This had the side effect of forcing the use of the ImageMosaicReader (and all its specifics about harvesting etc).
+* After:  RasterManager receives an ImageMosaic class, keeping the reader out of the way
+
+With this refactor the following interfaces and classes will take over functionality that is currently inside the ImageMosaicReader.
 
 ```Java
 /**
@@ -227,7 +231,8 @@ public class ImageMosaicReader() extends AbstractGridCoverage2DReader implements
 }
 ```
 
-## Delegate coverage acceptance/rejection to a predicate object.
+## Delegate coverage acceptance/rejection to a predicate object
+
 Currently the ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs). With these
 API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process. Whether a raster should be included or excluded from a mosaic should be delegated to a predicate object.
 
