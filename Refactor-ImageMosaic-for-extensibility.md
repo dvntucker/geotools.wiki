@@ -345,7 +345,9 @@ This will allow a GranuleCollector to be configured with a pre-mosaicking strate
 
 ## Enhance the GranuleDescriptor and GranuleCatalogVisitor interfaces
 
-* After: Allow GranuleDescriptor to pass on arbitrary properties to client code
+Allow GranuleDescriptor to pass on arbitrary properties to client code:
+
+* After: 
 
   ``` java
   public class GranuleDescriptor {
