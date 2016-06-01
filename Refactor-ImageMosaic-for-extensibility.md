@@ -72,7 +72,16 @@ The following API changes have been identified:
 
 ## Index Generation
 
-The following interfaces and its default implementations will take take functionality that is currently inside ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and even RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  The idea is to completely *encapsulate the index creation configuration class* (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided through a different implementation of these interfaces.
+Refactor to completely *encapsulate the index creation configuration class* (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided.
+
+This refactor gathers up responsibilities that are currently handled by ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  
+
+MosaicIndexConfiguration responsibilities:
+
+* createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
+* getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
+* getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
+* getOrder(name): Currently handled as a GeneralParameterValue for the reader
 
 ```Java
 /**
@@ -84,31 +93,21 @@ public interface MosaicIndexConfiguration {
        * Create a schema given a coverage name and CRS. 
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
-      
-      // Currently handled in the CatalogManagerImpl.createDefaultSchema. This
-      // will allow users to customize the index schema.
 
       /**
        * Used to access custom attributes during index generation.
        */
       List<PropertiesCollector> getPropertiesCollectors();
-      // Currently the PropertiesCollector list is either created by SPI or from
-      // configuration in the store properties file. This will allow greater
-      // flexibility in providing PropertiesCollectors to the index creation.
 
       /** 
        * Create a reader from a granule.
        */
       GridCoverage2DReader getReader(SimpleFeature reader);
-      // Now the GridCoverage2DReader is created just by the usual
-      // AbstractGridFormat.findFormat method.
-      // This will give clients they ability to customize coverage reader creation.
 
       /**
        * Return the order of the granules
        */
       SortBy[] getOrder(String name);
-      // SortBy is currently handled as a GeneralParameterValue for the reader.
 
       /**
        * Access configuration parameter (see Prop).
@@ -116,6 +115,8 @@ public interface MosaicIndexConfiguration {
       String getParameter(Prop prop);
 }
 ```
+
+GranuleCatalogManager:
 
 ```Java
 /**
