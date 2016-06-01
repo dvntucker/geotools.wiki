@@ -93,22 +93,18 @@ public interface MosaicIndexConfiguration {
        * Create a schema given a coverage name and CRS. 
        */
       SimpleFeatureType createSchema(String name, CoordinateReferenceSystem crs);
-
       /**
        * Used to access custom attributes during index generation.
        */
       List<PropertiesCollector> getPropertiesCollectors();
-
       /** 
        * Create a reader from a granule.
        */
       GridCoverage2DReader getReader(SimpleFeature reader);
-
       /**
        * Return the order of the granules
        */
       SortBy[] getOrder(String name);
-
       /**
        * Access configuration parameter (see Prop).
        */
@@ -236,28 +232,27 @@ public class ImageMosaicReader() extends AbstractGridCoverage2DReader implements
 Introduce ImageMosaicConfigHandler to allow plugins to control which rasters can be harvested:
 
 * Before: ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
-* After: Whether a raster should be included or excluded from a mosaic is delegated to a predicate object.
-
-With these API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process.
-
-Current:
-```Java
-  ImageMosaicConfigHandler {
-    void updateConfiguration() {
-      ...
-      ///just an example of current code
-      if (Utils.checkColorModels(colorModel, palette, actualCM)) {
-        eventHandler.fireFileEvent(Level.INFO, fileBeingProcessed, false, "Skipping image "
-                + fileBeingProcessed + " because color models do not match.",
-                (((fileIndex + 1) * 99.0) / numFiles));
-        return;
+  
+  Current:
+  ```Java
+    ImageMosaicConfigHandler {
+      void updateConfiguration() {
+        ...
+        ///just an example of current code
+        if (Utils.checkColorModels(colorModel, palette, actualCM)) {
+          eventHandler.fireFileEvent(Level.INFO, fileBeingProcessed, false, "Skipping image "
+                  + fileBeingProcessed + " because color models do not match.",
+                  (((fileIndex + 1) * 99.0) / numFiles));
+          return;
+        }
       }
     }
-  }
-```
+  ```
 
-Proposed:
-```Java
+* After: Whether a raster should be included or excluded from a mosaic is delegated to a predicate object.
+
+  Proposed:
+  ```Java
     public interface CoverageInclusionPredicate {
       public boolean shouldAccept(GridCoverage2DReader coverage, String coverageName, File fileBeingProcessed, MosaicConfigurationBean config);
     }
@@ -271,7 +266,9 @@ Proposed:
         }
       }
     }
-```
+  ```
+
+  With these API changes future clients may be able to overcome these limitations or otherwise work around them during the mosaic process.
 
 The CoverageInclusionPredicate will then be part of the new ImageMosaic API for mosaic creation.
 
