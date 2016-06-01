@@ -83,6 +83,8 @@ Refactor to completely *encapsulate the index creation configuration class* (ins
   * getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the > GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
   * getOrder(name): Currently handled as a GeneralParameterValue for the reader
 
+Proposed MosaicIndexConfiguration:
+
 ```Java
 /**
  * Configuration that tells us how to index a mosaic store.
