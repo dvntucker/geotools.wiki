@@ -233,7 +233,6 @@ Introduce ImageMosaicConfigHandler to allow plugins to control which rasters can
 
 * Before: ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
   
-  Current:
   ```Java
     ImageMosaicConfigHandler {
       void updateConfiguration() {
@@ -251,7 +250,6 @@ Introduce ImageMosaicConfigHandler to allow plugins to control which rasters can
 
 * After: Whether a raster should be included or excluded from a mosaic is delegated to a predicate object.
 
-  Proposed:
   ```Java
     public interface CoverageInclusionPredicate {
       public boolean shouldAccept(GridCoverage2DReader coverage, String coverageName, File fileBeingProcessed, MosaicConfigurationBean config);
@@ -347,20 +345,21 @@ This will allow a GranuleCollector to be configured with a pre-mosaicking strate
 
 ## Enhance the GranuleDescriptor and GranuleCatalogVisitor interfaces
 
-GranuleDescriptor will need to ability to contain arbitrary properties that downstream code may need.
+* After: Allow GranuleDescriptor to pass on arbitrary properties to client code
 
-``` java
-public GranuleDescriptor {
+  ``` java
+  public class GranuleDescriptor {
+     Map<String, Object> getProperties();
+  }
+  ```
 
-    private Map<String, Object> properties;
-}
-```
+The GranuleCatalogVisitor interface could also be tightened up.
 
-The GranuleCatalogVisitor interface could also be tightened up. Currently it takes an arbitrary object along with the GranuleDescriptor. In practice this "companion" object is only ever Null or the Feature in question. This interface will be updated to match that in order to have stronger static guarantees about the interface.
+* Before: Currently GranuleCatalogVisitor takes an arbitrary object along with the GranuleDescriptor. In practice this "companion" object is only ever Null or the Feature in question.
+* After: This interface will be updated to match that in order to have stronger static guarantees.
 
-``` java
-public interface GranuleCatalogVisitor {
-
+  ``` java
+  public interface GranuleCatalogVisitor {
     public visit(GranuleDescriptor descriptor, Feature feature);
-}
-```
+  }
+  ```
