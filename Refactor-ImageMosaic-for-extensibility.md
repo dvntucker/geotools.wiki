@@ -74,14 +74,14 @@ The following API changes have been identified:
 
 Refactor to completely *encapsulate the index creation configuration class* (inside the default implementation of MosaicIndexConfiguration) so that an alternative way of creating the index schema and content can be provided.
 
-This refactor gathers up responsibilities that are currently handled by ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  
+* After:  This refactor gathers up responsibilities that are currently handled by ImageMosaicConfigHandler, CatalogManager, CatalogBuilderConfiguration, Indexer and RasterLayerResponse (creation of SortBy) and ImageMosaicWalker (creation of the reader).  
 
-> MosaicIndexConfiguration responsibilities:
-> 
-> * createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
-> * getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently > the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
-> * getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the > GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
-> * getOrder(name): Currently handled as a GeneralParameterValue for the reader
+  MosaicIndexConfiguration responsibilities:
+  
+  * createSchema(name,crs): Allows customization of index schema, refactored from CatalogManagerImpl.createDefaultSchema
+  * getPropertiesCollectors(): Allows greater flexibility in providing PropertiesCollectors to the index creation. Currently   the PropertiesCollector list is provided by service provider plugin or from configuration in the store properties file. 
+  * getReader(reader): Provide clients they ability to customize coverage reader creation. Currently the > GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
+  * getOrder(name): Currently handled as a GeneralParameterValue for the reader
 
 ```Java
 /**
