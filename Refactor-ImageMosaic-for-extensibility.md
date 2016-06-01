@@ -291,68 +291,65 @@ Since one of the motivations of this API change is to introduce on-the-fly repro
 This will be used in  ```ImageMosaicConfigHandler.updateCatalog```.
 
 ## Generalize Mosaicking per GranuleCollector
-To support something like on-the-fly reprojection we need a mechanism to collect granules that may need to be processed together before
-final mosaicking (for example, to mosaic all granules in a certain projection before mosaicking in the target projection). ImageMosaic already
-does this to a certain extent with multidimensional coverages, mosaicking for each single dimension and then mosaicking the result.
 
-In the refactored API each GranuleCollector will contain knowledge about how to pre-mosaic its own elements which, inverting the current behaviour.
+To support something like on-the-fly reprojection we need a mechanism to collect granules that may need to be processed together before final mosaicking (for example, to mosaic all granules in a certain projection before mosaicking in the target projection). ImageMosaic already does this to a certain extent with multidimensional coverages, mosaicking for each single dimension and then mosaicking the result.
 
-For example, currently ```RasterLayerResponse.MosaicProducer.produce()``` iterates through GranuleCollectors to pre-mosaic granules:
+In the refactored API each GranuleCollector will contain knowledge about how to pre-mosaic its own elements(inverting the current behaviour).
 
-```Java
-for (GranuleCollector collector : granuleCollectors) {
-  ...
-  final MosaicElement preparedMosaic = new Mosaicker(collector.collectGranules(),
-          MergeBehavior.FLAT).createMosaic();
-  ...
-}
-```
+* Before: Currently ```RasterLayerResponse.MosaicProducer.produce()``` iterates through GranuleCollectors to pre-mosaic granules:
 
-The refactored ImageMosaic will invert this responsibility:
+  ```Java
+  for (GranuleCollector collector : granuleCollectors) {
+    ...
+    final MosaicElement preparedMosaic = new Mosaicker(collector.collectGranules(),
+            MergeBehavior.FLAT).createMosaic();
+    ...
+  }
+  ```
 
-```Java
-  final MosaicElement finalMosaic = granuleCollector.createMosaic();
-```
+* After: The refactored ImageMosaic will invert this responsibility:
+  
+  ```Java
+    final MosaicElement finalMosaic = granuleCollector.createMosaic();
+  ```
 
-This will allow a GranuleCollector to be configured with a pre-mosaicking strategy to allow things like the current multidimensional stack mosaicking or
-future reprojecting mosaicking.
+This will allow a GranuleCollector to be configured with a pre-mosaicking strategy to allow things like the current multidimensional stack mosaicking or future reprojecting mosaicking.
 
 ## Update GranuleCollector to a tree-like hierarchy
-Right now GranuleCollector are just stored in a list, and the MosaicProducer iterates over this list and stops at the first one that accepts the GranuleDescriptor. This will change to one configurable GranuleCollector that may or may not delegate to child collectors.
 
-``` java
-private MosaicProducer {
-
-    private MosaicOutput visit() {
-    
-        ...
-        for (GranuleCollector granuleCollector : granuleCollectors) {
-        
-            if (collector.accept(granuleDescriptor)) {
-            
+* Before: Currently GranuleCollector are just stored in a list, and the MosaicProducer iterates over this list and stops at the first one that accepts the GranuleDescriptor.
+  
+  ``` java
+  private MosaicProducer {
+      private MosaicOutput visit() {      
+          ...
+          for (GranuleCollector granuleCollector : granuleCollectors) {          
+              if (collector.accept(granuleDescriptor)) {              
                 ...
-            }
-        }
-    }
-}
-```
+              }
+          }
+      }
+  }
+  ```
 
-This will simplify to:
-``` java
-private MosaicProducer {
+* After: Change to a GranuleCollector that can delegate to child collectors.
 
-    private MosaicOutput visit() {
-    
+
+  This will simplify to:
+
+  ``` java
+  private MosaicProducer {
+      private MosaicOutput visit() {    
         ...
-        collector.accept(granuleDescriptor);
-    }
-}
+          collector.accept(granuleDescriptor);
+      }
+  }
+  ```
 
-```
-
-While the default GranuleCollector will most likely just delegate to a list of child Collectors based on Filters the way the current implementation works.
+  The default GranuleCollector will delegate to a list of child Collectors based on Filters the way the current implementation works.
 
 ## Enhance the GranuleDescriptor and GranuleCatalogVisitor interfaces
+
 GranuleDescriptor will need to ability to contain arbitrary properties that downstream code may need.
 
 ``` java
