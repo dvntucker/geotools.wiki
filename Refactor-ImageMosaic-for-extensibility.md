@@ -80,6 +80,7 @@ Refactor to completely *encapsulate the index creation configuration class* (ins
   * List of properties collectors() provided by service provider plugin (SPI) or from configuration in the store properties file. 
   * GridCoverage2DReader is created using AbstractGridFormat.findFormat method.
   * Sort by order was handled as GeneralParameterValue for the reader
+  
 
 * After:  This refactor gathers up index creation responsibilities into MosaicIndexConfiguration:
   
@@ -88,14 +89,12 @@ Refactor to completely *encapsulate the index creation configuration class* (ins
   * getReader(reader): Provide clients the ability to customize coverage reader creation
   * getOrder(name): provides sort order
 
-Proposed MosaicIndexConfiguration:
-
-```Java
-/**
- * Configuration that tells us how to index a mosaic store.
- * Implementations are often responsible for a configuration file (for example xml or properties) on disk to which they record their settings.
- */
-public interface MosaicIndexConfiguration {
+  ```Java
+  /**
+   * Configuration that tells us how to index a mosaic store.
+   * Implementations are often responsible for a configuration file (for example xml or properties) on disk to which they   record their settings.
+   */
+  public interface MosaicIndexConfiguration {
       /**
        * Create a schema given a coverage name and CRS. 
        */
@@ -116,16 +115,16 @@ public interface MosaicIndexConfiguration {
        * Access configuration parameter (see Prop).
        */
       String getParameter(Prop prop);
-}
-```
+  }
+  ```
 
-CatalogManager configured with MosaicIndexConfiguration (and renamed to GranuleCatalogManager).
-
-```Java
-/**
- * Manages GranuleCatalogs. Create them and update them with new information.
- */
-public interface GranuleCatalogManager {
+  CatalogManager configured with MosaicIndexConfiguration (and renamed to GranuleCatalogManager).
+  
+  ```Java
+  /**
+   * Manages GranuleCatalogs. Create them and update them with new information.
+   */
+  public interface GranuleCatalogManager {
       /**
        * Set the mosaic index configuration used for managing the index.
        */
@@ -159,8 +158,10 @@ public interface GranuleCatalogManager {
        * @param transaction a transaction (allows multiple updates to happen in a single transaction)
        */
       void updateCatalog(GranuleStore store, String coverageName, File file, GridCoverageReader reader, Transaction transaction);
-}
-```
+  }
+  ```
+
+## Harvesting
 
 We want to separate the harvesting process from the mosaic creation logic, refactoring so that direct use of ImageMoasicReader is not required:
 * Before: RasterManager received a 'parent' ImageMosaicReader to retrieve data. This had the side effect of forcing the use of the ImageMosaicReader (and all its specifics about harvesting etc).
