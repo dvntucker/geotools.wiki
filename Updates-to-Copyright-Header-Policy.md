@@ -1,7 +1,6 @@
 * Contact: [jdeolive](https://github.com/jdeolive)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-XXXX>
 * TLDR: Updates to Copyright Header Policy
-* Branch: n/a
+* Branch: master
 
 # Description
 
