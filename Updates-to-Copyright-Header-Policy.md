@@ -37,9 +37,9 @@ References:
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Copyright-header-policy-td5262448.html)
 * [geowebcache pull request discussion](https://github.com/GeoWebCache/geowebcache/pull/355) (informative)
 
-## Voting
+## Alternatives
 
-Since there are many options on the table the voting for this proposal will involve voting for the options each PSC member prefers. Each PSC member should rank options A through D in order of preference.
+Since there are many alternatives on the table, initial voting for this proposal will involve determining which options each PSC member prefers. Each PSC member should rank options A through D in order of preference.
 
 | Member      | Preferences|
 |-------------|---|
@@ -152,3 +152,5 @@ Voting:
 * Simone Giannecchini +1
 
 # Tasks
+
+1. JG: Update developers guide
