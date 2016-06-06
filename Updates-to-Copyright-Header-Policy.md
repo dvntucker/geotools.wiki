@@ -154,3 +154,5 @@ Voting:
 # Tasks
 
 1. JG: Update developers guide
+   
+   https://github.com/geotools/geotools/pull/1209
