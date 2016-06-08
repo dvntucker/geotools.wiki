@@ -36,11 +36,15 @@ References:
   
   This is a tradeoff with preprocessing time needed.
 
-* Harvest flexibility
+* Harvest flexibility.
+
+  Additional options for harvesting granules (traverse multiple directories, deep traversal of a directory tree). Rescan a directory may already be handled.
+  
+  Out of scope but interesting - consider moving combining these forces async tasks to schedule harvesting task.
 
 Not in scope - existing functionality:
 
-* Preprocessing (overviews, reproject during ingest, compress, retile) prior to harvesting.
+* Preprocessing (overviews, artifact detection, reproject during ingest, compress, retile) prior to harvesting.
   
   We have a design question if preprocessing if data prep happens during harvesting or happens outside of GeoServer before harvesting.
   
