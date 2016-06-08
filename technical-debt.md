@@ -17,6 +17,6 @@ on a branch with little feedback). So be kind and concentrate on the fixing.
 
 ## Resolved
 
--   [Replace Vecmath](Replace-Vecmath) - [14.x]
+-   [Replace Vecmath](Replace-Vecmath) - [14.x](14.x)
 
 
