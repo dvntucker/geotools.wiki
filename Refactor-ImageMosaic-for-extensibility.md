@@ -48,9 +48,9 @@ Not in scope - existing functionality:
   
   We have a design question if preprocessing if data prep happens during harvesting or happens outside of GeoServer before harvesting.
   
-  The [REST|http://geoserver.geo-solutions.it/multidim/en/rest/index.html] to work with the index (similar to WFS) and ask GeoServer to harvest a directory or individual file. This assumes data prep happens before harvesting.
+  The [REST](http://geoserver.geo-solutions.it/multidim/en/rest/index.html) to work with the index (similar to WFS) and ask GeoServer to harvest a directory or individual file. This assumes data prep happens before harvesting.
 
-  The alternative is to ask the [GeoServer Importer|http://docs.geoserver.org/latest/en/user/extensions/importer/rest_examples.html#uploading-and-optimizing-a-geotiff-with-ground-control-points] (GUI or REST API) to do the preprocessing step (you can use gdaaddo and others to prep the granules). Original assumption was that this could be used only once when preparing the initial image mosaic - turns out it can be used to add granules to an existing mosaic.
+  The alternative is to ask the [GeoServer Importer](http://docs.geoserver.org/latest/en/user/extensions/importer/rest_examples.html#uploading-and-optimizing-a-geotiff-with-ground-control-points) (GUI or REST API) to do the preprocessing step (you can use gdaaddo and others to prep the granules). Original assumption was that this could be used only once when preparing the initial image mosaic - turns out it can be used to add granules to an existing mosaic.
 
 
 # Status
