@@ -28,15 +28,15 @@ References:
 
 ## Break this into three
 
-#. One refactor indexing - to control index schema generation (and property generation to collect the values).
+1. One refactor indexing - to control index schema generation (and property generation to collect the values).
   
    Additional properties harvested by code (geotiff metadata, side carfile files, filename naming convention etc...). May consider some ease-of-use changes such as determining the schema based on configured property collectors.
   
-#. Refactor to support dynamic processing of granular information (for reprojecting, mix data with different characteristics, color models).
+2. Refactor to support dynamic processing of granular information (for reprojecting, mix data with different characteristics, color models).
   
    This is a tradeoff with preprocessing time needed. Lots of good suggestions about group granules together for processing and then mosaic the results together.
 
-#. Harvest flexibility.
+3. Harvest flexibility.
 
    Additional options for harvesting granules (traverse multiple directories, deep traversal of a directory tree). Rescan a directory may already be handled.
   
