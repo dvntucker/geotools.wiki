@@ -28,21 +28,23 @@ References:
 
 ## Break this into three
 
-* One refactor indexing - to control index schema generation (and property generation to collect the values).
+#. One refactor indexing - to control index schema generation (and property generation to collect the values).
   
-  Additional properties harvested by code (geotiff metadata, side carfile files, filename naming convention etc...). May consider some ease-of-use changes such as determining the schema based on configured property collectors.
+   Additional properties harvested by code (geotiff metadata, side carfile files, filename naming convention etc...). May consider some ease-of-use changes such as determining the schema based on configured property collectors.
   
-* Refactor to support dynamic processing of granular information (for reprojecting, mix data with different characteristics, color models).
+#. Refactor to support dynamic processing of granular information (for reprojecting, mix data with different characteristics, color models).
   
-  This is a tradeoff with preprocessing time needed.
+   This is a tradeoff with preprocessing time needed. Lots of good suggestions about group granules together for processing and then mosaic the results together.
 
-* Harvest flexibility.
+#. Harvest flexibility.
 
-  Additional options for harvesting granules (traverse multiple directories, deep traversal of a directory tree). Rescan a directory may already be handled.
+   Additional options for harvesting granules (traverse multiple directories, deep traversal of a directory tree). Rescan a directory may already be handled.
   
-  Out of scope but interesting - consider moving combining these forces async tasks to schedule harvesting task.
+   Out of scope but interesting - consider moving combining these forces async tasks to schedule harvesting task (if that goes ahead).
 
 Not in scope - existing functionality:
+
+* GUI feedback during initial harvesting (which takes five to ten mins).
 
 * Preprocessing (overviews, artifact detection, reproject during ingest, compress, retile) prior to harvesting.
   
