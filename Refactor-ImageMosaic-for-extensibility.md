@@ -26,6 +26,26 @@ References:
 * [geotools-devel: ImageMoasic API refactor proposal](http://osgeo-org.1560.x6.nabble.com/gt-coverage-refactorings-tt5259035.html)
 * [geotools-devel: On-the-fly reprojection in ImageMosaic](http://osgeo-org.1560.x6.nabble.com/On-the-fly-reprojection-in-ImageMosaic-tt5260919.html)
 
+## Break this into three
+
+* One refactor indexing - to control index schema generation (and property generation to collect the values).
+  
+  Additional properties harvested by code (geotiff metadata, side carfile files, filename naming convention etc...). May consider some ease-of-use changes such as determining the schema based on configured property collectors.
+  
+* Refactor to support dynamic processing of granular information (for reprojecting, mix data with different characteristics, color models).
+  
+  This is a tradeoff with preprocessing time needed.
+
+* Harvest flexibility
+
+* Preprocessing (overviews, reproject during ingest, compress, retile).
+  
+  We have a design question if preprocessing if data prep happens during harvesting or happens outside of GeoServer before harvesting.
+  
+  The [REST|http://geoserver.geo-solutions.it/multidim/en/rest/index.html] to work with the index (similar to WFS) and ask GeoServer to harvest a directory or individual file. This assumes data prep happens before harvesting.
+
+  The alternative is to ask the [GeoServer Importer|http://docs.geoserver.org/latest/en/user/extensions/importer/rest_examples.html#uploading-and-optimizing-a-geotiff-with-ground-control-points] (GUI or REST API) to do the preprocessing step (you can use gdaaddo and others to prep the granules). This can be used only once when preparing the initial image mosaic?
+
 # Status
 
 Choose one of:
