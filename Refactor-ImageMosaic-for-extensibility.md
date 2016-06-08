@@ -382,7 +382,7 @@ This will allow a GranuleCollector to be configured with a pre-mosaicking strate
 
 ## Enhance the GranuleDescriptor and GranuleCatalogVisitor interfaces
 
-Allow GranuleDescriptor to pass on arbitrary properties to client code:
+Allow GranuleDescriptor to pass on arbitrary properties to client code. Since during index creation/update we could potentially be storing any number of arbitrary properties (via the PropertyCollectors interface), we now need a way for downstream code to make use of these properties. For example, a future implementation could potentially store the raster's collection date in the mosaic index and then later use this information to make decisions at mosaic time. GranuleDescriptor will be updated to handle arbitrary properties:
 
 * After: 
 
