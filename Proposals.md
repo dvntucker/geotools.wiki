@@ -3,7 +3,6 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
 Recently modified proposals are first:
--   [Updates to Copyright Header Policy](Updates-to-Copyright-Header-Policy)
 -   [Refactor ImageMosaic for extensibility](Refactor-ImageMosaic-for-extensibility)
 -   [Z order control during map production](Z-order-control-during-map-production) - waiting docs
 -   [stroke dasharray as an expression](stroke dasharray as an expression) - in progress
@@ -12,12 +11,17 @@ Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
-## [15.x](15.x) (Master)
+
+## [16.x](16.x) (Master)
+
+-   [Updates to Copyright Header Policy](Updates-to-Copyright-Header-Policy)
+
+## [15.x](15.x) (Stable)
 -   [Add capability to report files composing a store reader](Add-capability-to-report-files-composing-a-store-reader)
 -   [Implement a pure java Dbase indexing](Implement-a-pure-java-Dbase-indexing-to-optimize-shapefile-access)
 -   [Refactor vector mask external footprint generation](Refactor-vector-mask-external-footprint-generation)
 
-## [14.x](14.x) (Stable) 
+## [14.x](14.x) (Maintenance)
 
 -   [Change from vecmath to EJML](Change-from-vecmath-to-EJML)
     
@@ -33,7 +37,7 @@ Proposals that have been approved and completed are listed under the release in 
 -   [Extend Contrast Enhancement method handling in SLD and CSS](Extend Contrast Enhancement method handling in SLD and CSS)
 
 
-## [13.x](13.x) (Maintenance) 
+## [13.x](13.x)
 
 -   [Color blending and compositing](Color-blending-and-compositing) — Compositing and blending
 
