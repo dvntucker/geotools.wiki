@@ -56,4 +56,4 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
     }
   ```
 
-
+## Allow MosaicProducer to be customized? ##
