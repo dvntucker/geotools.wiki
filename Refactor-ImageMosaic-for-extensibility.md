@@ -5,15 +5,15 @@
 
 # Description
 
-The gt-mosaic plugin provides a infrastructure to present the use of the JAI/JAI-EXT Moasic operation as an easy to use coverage format. This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make additional coverage formats.
+The gt-mosaic plugin provides a infrastructure to mosaic raster data both spatially as well as across other dimensions like time and elevation. This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make additional coverage formats.
 
 This refactoring introduces and documents interfaces (and default implementations) to configure behaviour:
 
 * for customized index creation
 * customize index attribute generation (used during index creation or when individual granules are added)
 * different harvest strategy (example use for mask generation, navigating deep folder structures)
-* support resampling of rasters into common CRS for mosaic operation
-* support on-the-fly operations on mosaic granules. 
+* support reprojection of rasters into common CRS for mosaic operation
+* support on-the-fly processing on mosaic granules (e.g. artifact filtering)
 
 These API updates open up gt-imagemosaic for additional use-cases that may not be appropriate for the mainstream plugin, but are of interest to users:
 
