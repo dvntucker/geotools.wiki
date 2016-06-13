@@ -1,4 +1,4 @@
-* Contact: [NielsCharlier](https://github.com/NielsCharlier), [Devon Tucker](https://github.com/dvntucker)
+* Contact: [NielsCharlier](https://github.com/NielsCharlier), [Devon Tucker](https://github.com/dvntucker), [Simone Giannecchini](https://github.com/simboss)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5392>
 * TLDR: Refactor ImageMosaic for improved extensibility
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
@@ -9,9 +9,10 @@ The gt-mosaic plugin provides a infrastructure to mosaic raster data both spatia
 
 This refactoring introduces and documents interfaces (and default implementations) to configure behaviour:
 
-* for customized index creation
-* customize index attribute generation (used during index creation or when individual granules are added)
-* different harvest strategy (example use for mask generation, navigating deep folder structures)
+* granule index creation and harvesting refactor
+** for customized index creation
+** customize index attribute generation (used during index creation or when individual granules are added)
+** different harvest strategy (example use for mask generation, navigating deep folder structures)
 * support reprojection of rasters into common CRS for mosaic operation
 * support on-the-fly processing on mosaic granules (e.g. artifact filtering)
 
