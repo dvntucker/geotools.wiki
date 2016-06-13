@@ -10,9 +10,9 @@ The gt-mosaic plugin provides a infrastructure to mosaic raster data both spatia
 This refactoring introduces and documents interfaces (and default implementations) to configure behaviour:
 
 * granule index creation and harvesting refactor
-** for customized index creation
-** customize index attribute generation (used during index creation or when individual granules are added)
-** different harvest strategy (example use for mask generation, navigating deep folder structures)
+    * for customized index creation
+    * customize index attribute generation (used during index creation or when individual granules are added)  
+    * different harvest strategy (example use for mask generation, navigating deep folder structures)
 * support reprojection of rasters into common CRS for mosaic operation
 * support on-the-fly processing on mosaic granules (e.g. artifact filtering)
 
