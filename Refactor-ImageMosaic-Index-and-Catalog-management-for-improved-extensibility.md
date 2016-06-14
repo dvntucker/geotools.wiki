@@ -70,3 +70,23 @@ CatalogManager will be updated to have a method to pre-process the footprints of
         }
     }
    ```
+
+* After: Granule footprint is pre-processed by a method:
+
+    ```Java
+    CatalogManager {
+        updateCatalog(...) {
+            ...lots of code elided
+            //we set the geom attribute for the incoming granule
+            feature.setAttribute(indexSchema.getGeometryDescriptor().getLocalName(),
+                this.processGranuleEnvelope(
+                      coverageReader.getOriginalEnvelope(),
+                      geometryDescriptor,
+                      mosaicConfiguration,
+                      inputReader);
+        }
+
+        protected Geometry processGranuleEnvelope(Envelope coverageEnvelope, GeometryDescriptor propName,
+            MosaicConfigurationBean mosaicConfig, GridCoverage2DReader inputReader);
+    }
+   ```
