@@ -54,3 +54,19 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
       }
     }
   ```
+
+## Pre-Process Granule Footprints in a Separate Method ##
+
+CatalogManager will be updated to have a method to pre-process the footprints of granules when they're being added to the catalog.
+
+* Before: Granule footprint is added to the index as is:
+
+    ```Java
+    CatalogManager {
+        updateCatalog(...) {
+            ...lots of code elided
+            //we set the geom attribute for the incoming granule
+            feature.setAttribute(indexSchema.getGeometryDescriptor().getLocalName(), coverageReader.getOriginalEnvelope());
+        }
+    }
+   ```
