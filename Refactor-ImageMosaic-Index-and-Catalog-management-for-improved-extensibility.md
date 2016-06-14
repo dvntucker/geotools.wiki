@@ -11,6 +11,40 @@ The proposal expands on gt-mosaic's current abilities for customizing index and 
 * Allow future implementations to subvert the ColorModel and heterogenous CRS limitations.
 * Pre-process coverage footprints before being added to the mosaic index
 
+## Status
+
+Choose one of:
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett
+* Simone Giannecchini
+
+## Tasks
+
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is needed. Proposals that lack resources to be successful are unlikely to be approved._
+
+1. DT: Introduce refactoring on feature branch
+   
+   * JG: Initial review
+   * :warning: Final review and merge (subject to this proposal being accepted)
+
+2. DT: Update documentation as necessary
+
+   * ⚠️ Review and merge
+
+
 ## Extract CatalogManager into an interface ##
 
 `CatalogManager` is currently responsible for managing a number of aspects of the GranuleCatalog, including creating the index schema, creating the index, updating the catalog with new coverages, etc. In order to allow some extensibility in these operations an interface will be extracted from CatalogManager (and the current implementation will become the default.
