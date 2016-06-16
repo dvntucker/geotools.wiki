@@ -20,6 +20,11 @@ Create a *Tile Processing Engine*:
 
 Backwards compatibility is not a requirement - it is explicitly to be avoided. This is a new project providing a functional replacement free of any Oracle encumbrance.
 
+Impact:
+- imageworker: simple api ontop of JAI, builder pattern, wraps rendered image, etc...
+- raster process: base class for WPS raster process (tend not to this approach)
+- grid coverage wrapper: geotools operators classes that handle raster + bounds 
+
 ## Approach
 
 We would like to *carefully* create a replacement, with a minimal disruption, keeping in mind that applications (and organizations) world wide are dependent on this functionality.
