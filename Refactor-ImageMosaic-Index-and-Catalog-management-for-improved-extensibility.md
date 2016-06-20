@@ -71,11 +71,9 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
     }
   ```
 
-* After: Whether a raster should be included or excluded from a mosaic is delegated to a new interface named GranuleAcceptor
-  with 
+* After: Whether a raster should be included or excluded from a mosaic is delegated to a new interface named GranuleAcceptor. ImageMosaicWalker uses this class to determine whether the granule it's handling should be added to the mosaic.
 
-  ```Java
-  ```
+![Granule acceptor class diagram](http://i.imgur.com/mnIvNoi.png)
 
 ## Pre-Process Granule Footprints in a Separate Method ##
 
