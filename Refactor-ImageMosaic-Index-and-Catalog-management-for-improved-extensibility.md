@@ -52,13 +52,13 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 ## Delegate coverage acceptance to a new GranuleAcceptor API ##
 
-Currently coverages that don't meet certain requirements aren't added to the ImageMosaic catalog (incompatible band models, incompatible CRS). This proposal moves these checks from `ImageMosaicConfigHandler` to `CatalogManager` where they can be overridden by future implementations.
+Currently coverages that don't meet certain requirements aren't added to the ImageMosaic catalog (incompatible band models, incompatible CRS). This proposal moves these checks to a new interface called GranuleAcceptor.
 
-* Before: ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
+* Before: CatalogManager can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
 
   ```Java
-    ImageMosaicConfigHandler {
-      void updateConfiguration() {
+    CatalogManager {
+      void updateCatalog() {
         ...
         ///just an example of current code
         if (Utils.checkColorModels(colorModel, palette, actualCM)) {
@@ -127,11 +127,10 @@ one method.
   
 Clients are calling these methods however they like:
 
-    ```Java
-    pc.collect(fileBeingProcessed).collect(inputReader)
-            .setProperties(feature);
-    pc.reset();
-    ```
+  ```Java
+  pc.collect(fileBeingProcessed).collect(inputReader).setProperties(feature);
+  pc.reset();
+  ```
     
 * After: Consolidated to one collect method:
 
