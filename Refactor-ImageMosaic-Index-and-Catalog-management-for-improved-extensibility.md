@@ -75,9 +75,11 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
 
 ![Granule acceptor class diagram](http://i.imgur.com/mnIvNoi.png)
 
-## Pre-Process Granule Footprints in a Separate Method ##
+## Use PropertiesCollectors to set granule bounding box  ##
 
-CatalogManager will be updated to have a method to pre-process the footprints of granules when they're being added to the catalog.
+Use the existing PropertiesCollector interface to set the index feature geometry for each granule (eg. the bounding box of incoming granules) 
+rather than handling it separately. This will allow future implementations to pre-process the granule envelope without the need for an additional
+interface.
 
 * Before: Granule footprint is added to the index as is:
 
@@ -91,22 +93,59 @@ CatalogManager will be updated to have a method to pre-process the footprints of
     }
    ```
 
-* After: Granule footprint is pre-processed by a method:
+* After: PropertiesCollector is used to process granule envelope.
+
+## Refactor PropertiesCollector for improved type safety ##
+
+With the additional responsibility of PropertiesCollectors, the interface should be re-arranged slightly for improved type safety.
+Currently there are a number of `collect` methods, with no guarantees that they are called in any order. This should be consolidated to 
+one method.
+
+* Before: PropertiesCollector has a number of methods with no guarantees about how they're called 
+
+  ```Java
+  public abstract class PropertiesCollector  {
+
+  	public PropertiesCollector collect(final File  file){
+  		return this;
+  	}
+  	
+  	public PropertiesCollector collect(final ImageReader  imageReader){
+  		return this;
+  	}
+  	
+  	public PropertiesCollector collect(final GridCoverage2DReader  gridCoverageReader){
+  		return this;
+  	}		
+  	
+  	abstract public void setProperties(final SimpleFeature feature);
+  	
+  	abstract public void setProperties(final Map<String,Object> map);
+
+  }
+  ```
+  
+Clients are calling these methods however they like:
 
     ```Java
-    CatalogManager {
-        updateCatalog(...) {
-            ...lots of code elided
-            //we set the geom attribute for the incoming granule
-            feature.setAttribute(indexSchema.getGeometryDescriptor().getLocalName(),
-                this.processGranuleEnvelope(
-                      coverageReader.getOriginalEnvelope(),
-                      geometryDescriptor,
-                      mosaicConfiguration,
-                      inputReader);
-        }
+    pc.collect(fileBeingProcessed).collect(inputReader)
+            .setProperties(feature);
+    pc.reset();
+    ```
+    
+* After: Consolidated to one collect method:
 
-        protected Geometry processGranuleEnvelope(Envelope coverageEnvelope, GeometryDescriptor propName,
-            MosaicConfigurationBean mosaicConfig, GridCoverage2DReader inputReader);
+    ```Java
+    public abstract class PropertiesCollector  {
+    
+      public PropertiesCollector collect(
+        File  file, 
+        ImageReader reader, 
+        GridCoverage2DReader coverageReader
+        SimpleFeature feature,
+        Map<String, Object> propertyMap);
+      }
     }
-   ```
+    ```
+
+
