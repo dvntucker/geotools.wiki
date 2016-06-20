@@ -46,11 +46,11 @@ _This section is used to make sure your proposal is complete (did you remember d
    * ⚠️ Review and merge
 
 
-## Extract CatalogManager into an interface ##
+## Remove CatalogManager ##
 
-`CatalogManager` is currently responsible for managing a number of aspects of the GranuleCatalog, including creating the index schema, creating the index, updating the catalog with new coverages, etc. In order to allow some extensibility in these operations an interface will be extracted from CatalogManager (and the current implementation will become the default.
+`CatalogManager` is not a useful class with a singular purpose. Much of its functionality is in static utility methods. 
 
-## Delegate coverage acceptance to CatalogManager ##
+## Delegate coverage acceptance to a new GranuleAcceptor API ##
 
 Currently coverages that don't meet certain requirements aren't added to the ImageMosaic catalog (incompatible band models, incompatible CRS). This proposal moves these checks from `ImageMosaicConfigHandler` to `CatalogManager` where they can be overridden by future implementations.
 
@@ -71,23 +71,10 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
     }
   ```
 
-* After: Whether a raster should be included or excluded from a mosaic is delegated to the CatalogManager
+* After: Whether a raster should be included or excluded from a mosaic is delegated to a new interface named GranuleAcceptor
+  with 
 
   ```Java
-    public interface CatalogManager {
-      public boolean accepts(GridCoverage2DReader coverage, File fileBeingProcessed, MosaicConfigurationBean config, RasterManager rasterManager);
-    }
-    
-    ImageMosaicConfigHandler {
-      private CatalogManager catalogManager;
-      void updateConfiguration() {
-        ...
-        //delegate acceptance/rejection
-        if (catalogManager.accepts(coverage, fileBeingProcessed, config)) {
-          return null;
-        }
-      }
-    }
   ```
 
 ## Pre-Process Granule Footprints in a Separate Method ##
