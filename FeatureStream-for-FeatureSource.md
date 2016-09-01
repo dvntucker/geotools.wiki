@@ -20,4 +20,13 @@ There are two principles we'd like to keep in mind in this implementation:
 
 ## Potential Approaches
 
-### Add `stream` to FeatureSource
+### Add `stream` to FeatureSource with Default Implementations
+A simple approach would be simply to add a `stream` method to FeatureSource, which returns a Stream<Feature>. This stream could have a default implementation with some methods implemented, with others potentially just throwing UnsupportedOperationExceptions.
+
+
+
+Downstream implementors could then override this implementation with their own.
+
+## Add `stream` and `Spliterator`
+
+Another approach would be to add 
